@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fintelligence - Merging Finance with AI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="logo-section">
+                        <div class="logo-icon">
+                            <div class="logo-sphere">F</div>
+                        </div>
+                        <h1 class="logo-text">Fintelligence</h1>
+                        <p class="logo-subtitle">Merging Finance with AI</p>
+                    </div>
+                    <h2 class="admin-portal-title">Admin Portal</h2>
+                </div>
+
+                <div class="login-form-container">
+                    <form id="loginForm" class="login-form">
+                        <div class="form-group">
+                            <label class="form-label" for="loginEmail">Email Address</label>
+                            <input 
+                                type="email" 
+                                id="loginEmail" 
+                                class="form-control" 
+                                placeholder="Enter your email address"
+                                required
+                                autocomplete="username"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="loginPassword">Password</label>
+                            <input 
+                                type="password" 
+                                id="loginPassword" 
+                                class="form-control" 
+                                placeholder="Enter your password"
+                                required
+                                autocomplete="current-password"
+                            >
+                        </div>
+
+                        <div class="login-error" id="loginError"></div>
+
+                        <button type="submit" class="btn btn--primary btn--full-width login-btn">
+                            Sign In
+                        </button>
+                    </form>
+                </div>
+
+                <div class="login-footer">
+                    <button id="loginThemeToggle" class="theme-toggle login-theme-toggle" title="Toggle Theme">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main CRM Application -->
+    <div id="app" class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo-section">
+                        <div class="logo-icon">
+                            <div class="logo-sphere">F</div>
+                        </div>
+                        <h1 class="logo-text">Fintelligence - Merging Finance with AI</h1>
+                    </div>
+                    <div class="header-controls">
+                        <button id="themeToggle" class="theme-toggle" title="Toggle Theme">
+                            <span class="theme-icon">🌙</span>
+                        </button>
+                        <button id="logoutBtn" class="btn btn--outline logout-btn">
+                            Logout
+                        </button>
+                        <nav class="nav">
+                            <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+                            <button class="nav-btn" data-tab="retail">Retail CRM</button>
+                            <button class="nav-btn" data-tab="business">Business CRM</button>
+                            <button class="nav-btn" data-tab="analytics">Analytics</button>
+                            <button class="nav-btn" data-tab="decision-tree">Decision Tree</button>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="container">
+                <h2 class="section-title">Dashboard Overview</h2>
+                
+                <!-- Key Metrics -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value" id="totalRevenue">₹19,45,000</div>
+                        <div class="metric-label">Total Revenue</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="totalCustomers">247</div>
+                        <div class="metric-label">Total Customers</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="monthlyGrowth">18.5%</div>
+                        <div class="metric-label">Monthly Growth</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="avgLTV">₹78,500</div>
+                        <div class="metric-label">Average LTV</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="churnRate">3.2%</div>
+                        <div class="metric-label">Churn Rate</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="conversionRate">24.7%</div>
+                        <div class="metric-label">Conversion Rate</div>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>Recent Transactions</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="table-container">
+                            <table id="recentTransactionsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Customer</th>
+                                        <th>Amount</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Retail CRM Section -->
+        <section id="retail" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Retail CRM</h2>
+                    <button class="btn btn--primary" id="addRetailCustomer">Add Customer</button>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters">
+                    <select id="retailCategoryFilter" class="form-control">
+                        <option value="">All Categories</option>
+                        <option value="Investor/Trader">Investor/Trader</option>
+                        <option value="Learner/Practitioner">Learner/Practitioner</option>
+                    </select>
+                    <select id="retailSegmentFilter" class="form-control">
+                        <option value="">All Segments</option>
+                        <option value="Online">Online</option>
+                        <option value="Offline">Offline</option>
+                    </select>
+                    <input type="text" id="retailSearchFilter" class="form-control" placeholder="Search customers...">
+                </div>
+
+                <!-- Customer Table -->
+                <div class="card">
+                    <div class="card__body">
+                        <div class="table-container">
+                            <table id="retailCustomersTable">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Phone</th>
+                                        <th>Email</th>
+                                        <th>Category</th>
+                                        <th>Segment</th>
+                                        <th>LTV</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Business CRM Section -->
+        <section id="business" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Business CRM</h2>
+                    <button class="btn btn--primary" id="addBusinessCustomer">Add Customer</button>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters">
+                    <select id="businessCategoryFilter" class="form-control">
+                        <option value="">All Categories</option>
+                        <option value="Family">Family</option>
+                        <option value="HNI">HNI</option>
+                        <option value="MFD">MFD</option>
+                        <option value="AMC">AMC</option>
+                        <option value="Prop Desk">Prop Desk</option>
+                    </select>
+                    <select id="businessSegmentFilter" class="form-control">
+                        <option value="">All Segments</option>
+                        <option value="SaaS">SaaS</option>
+                        <option value="PaaS">PaaS</option>
+                    </select>
+                    <input type="text" id="businessSearchFilter" class="form-control" placeholder="Search customers...">
+                </div>
+
+                <!-- Customer Table -->
+                <div class="card">
+                    <div class="card__body">
+                        <div class="table-container">
+                            <table id="businessCustomersTable">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Phone</th>
+                                        <th>Email</th>
+                                        <th>Category</th>
+                                        <th>Segment</th>
+                                        <th>LTV</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics" class="section">
+            <div class="container">
+                <h2 class="section-title">Analytics Dashboard</h2>
+                
+                <div class="charts-grid">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Revenue Trends</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="chart-container" style="height: 300px; position: relative;">
+                                <canvas id="revenueChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Customer Segmentation</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="chart-container" style="height: 300px; position: relative;">
+                                <canvas id="segmentationChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Product Performance</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="chart-container" style="height: 300px; position: relative;">
+                                <canvas id="productChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Geographic Distribution</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="chart-container" style="height: 300px; position: relative;">
+                                <canvas id="geographicChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Decision Tree Section -->
+        <section id="decision-tree" class="section">
+            <div class="container">
+                <h2 class="section-title">Comprehensive Customer Journey Decision Tree</h2>
+                
+                <div class="card">
+                    <div class="card__body">
+                        <div id="decisionTree" class="decision-tree-container">
+                            
+                            <!-- Level 1: Entry Point -->
+                            <div class="tree-level level-1">
+                                <div class="tree-node root-node" data-level="1" data-node="entry">
+                                    <div class="node-content">
+                                        <h4>Customer Entry Point</h4>
+                                        <p>New Lead Acquisition</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Level 2: Business Type -->
+                            <div class="tree-level level-2">
+                                <div class="tree-node" data-level="2" data-node="edtech" data-parent="entry">
+                                    <div class="node-content edtech-node">
+                                        <h4>EDTECH (Academy)</h4>
+                                        <p>Educational Vertical</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node" data-level="2" data-node="fintech" data-parent="entry">
+                                    <div class="node-content fintech-node">
+                                        <h4>FINTECH (SaaS/PaaS)</h4>
+                                        <p>Technology Vertical</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Level 3: Customer Types -->
+                            <div class="tree-level level-3">
+                                <!-- Edtech branch -->
+                                <div class="tree-node" data-level="3" data-node="investor-trader" data-parent="edtech">
+                                    <div class="node-content edtech-node">
+                                        <h4>Investor/Trader</h4>
+                                        <p>Investment Focus</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node" data-level="3" data-node="learner-practitioner" data-parent="edtech">
+                                    <div class="node-content edtech-node">
+                                        <h4>Learner/Practitioner</h4>
+                                        <p>Learning Focus</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Fintech branch -->
+                                <div class="tree-node" data-level="3" data-node="family-office" data-parent="fintech">
+                                    <div class="node-content fintech-node">
+                                        <h4>Family Office</h4>
+                                        <p>Wealth Management</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node" data-level="3" data-node="hni" data-parent="fintech">
+                                    <div class="node-content fintech-node">
+                                        <h4>HNI Individual</h4>
+                                        <p>High Net Worth</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node" data-level="3" data-node="mfd" data-parent="fintech">
+                                    <div class="node-content fintech-node">
+                                        <h4>MFD Partner</h4>
+                                        <p>Distribution Partner</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node" data-level="3" data-node="amc" data-parent="fintech">
+                                    <div class="node-content fintech-node">
+                                        <h4>AMC Institution</h4>
+                                        <p>Asset Management</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node" data-level="3" data-node="prop-desk" data-parent="fintech">
+                                    <div class="node-content fintech-node">
+                                        <h4>Prop Desk</h4>
+                                        <p>Proprietary Trading</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Level 4: Delivery Methods -->
+                            <div class="tree-level level-4">
+                                <!-- Investor/Trader delivery -->
+                                <div class="tree-node" data-level="4" data-node="online-delivery" data-parent="investor-trader">
+                                    <div class="node-content edtech-node">
+                                        <h4>Online Delivery</h4>
+                                        <p>Digital Learning</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node" data-level="4" data-node="offline-delivery" data-parent="investor-trader">
+                                    <div class="node-content edtech-node">
+                                        <h4>Offline Delivery</h4>
+                                        <p>Physical Learning</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Learner/Practitioner paths -->
+                                <div class="tree-node" data-level="4" data-node="research-access" data-parent="learner-practitioner">
+                                    <div class="node-content edtech-node">
+                                        <h4>Research Access</h4>
+                                        <p>Knowledge Base</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node" data-level="4" data-node="learning-path" data-parent="learner-practitioner">
+                                    <div class="node-content edtech-node">
+                                        <h4>Learning Path</h4>
+                                        <p>Structured Courses</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Fintech service levels -->
+                                <div class="tree-node" data-level="4" data-node="saas-solutions" data-parent="family-office">
+                                    <div class="node-content fintech-node">
+                                        <h4>SaaS Solutions</h4>
+                                        <p>Software Services</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node" data-level="4" data-node="paas-platform" data-parent="family-office">
+                                    <div class="node-content fintech-node">
+                                        <h4>PaaS Platform</h4>
+                                        <p>Platform Services</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Level 5: Specific Products -->
+                            <div class="tree-level level-5">
+                                <!-- Online Delivery Products -->
+                                <div class="tree-node product-node" data-level="5" data-node="webinar" data-parent="online-delivery">
+                                    <div class="node-content pricing-node">
+                                        <h4>Webinar</h4>
+                                        <p>₹2,999</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node product-node" data-level="5" data-node="weekend-workshop" data-parent="online-delivery">
+                                    <div class="node-content pricing-node">
+                                        <h4>Live Weekend Workshop</h4>
+                                        <p>₹9,999</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node product-node" data-level="5" data-node="crash-course" data-parent="online-delivery">
+                                    <div class="node-content pricing-node">
+                                        <h4>1 Week Crash Course</h4>
+                                        <p>₹19,999</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node product-node" data-level="5" data-node="certification" data-parent="online-delivery">
+                                    <div class="node-content pricing-node">
+                                        <h4>Professional Certification</h4>
+                                        <p>₹49,999</p>
+                                    </div>
+                                </div>
+
+                                <!-- Offline Delivery Products -->
+                                <div class="tree-node product-node" data-level="5" data-node="live-workshop" data-parent="offline-delivery">
+                                    <div class="node-content pricing-node">
+                                        <h4>Live Workshop</h4>
+                                        <p>₹12,999</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node product-node" data-level="5" data-node="classroom-cert" data-parent="offline-delivery">
+                                    <div class="node-content pricing-node">
+                                        <h4>Classroom Certification</h4>
+                                        <p>₹59,999</p>
+                                    </div>
+                                </div>
+
+                                <!-- Research Products -->
+                                <div class="tree-node product-node" data-level="5" data-node="ebooks" data-parent="research-access">
+                                    <div class="node-content pricing-node">
+                                        <h4>Ebooks Library</h4>
+                                        <p>₹1,999/month</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node product-node" data-level="5" data-node="simulator" data-parent="research-access">
+                                    <div class="node-content pricing-node">
+                                        <h4>13 Simulator Tools</h4>
+                                        <p>₹4,999/month</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node product-node" data-level="5" data-node="videos" data-parent="research-access">
+                                    <div class="node-content pricing-node">
+                                        <h4>Video Playlists</h4>
+                                        <p>₹999/month</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node product-node" data-level="5" data-node="magazine" data-parent="research-access">
+                                    <div class="node-content pricing-node">
+                                        <h4>Magazine</h4>
+                                        <p>₹599/month</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node product-node" data-level="5" data-node="newsletter" data-parent="research-access">
+                                    <div class="node-content pricing-node free">
+                                        <h4>Newsletter</h4>
+                                        <p>Free</p>
+                                    </div>
+                                </div>
+
+                                <!-- Learning Path Products -->
+                                <div class="tree-node product-node" data-level="5" data-node="beginner" data-parent="learning-path">
+                                    <div class="node-content pricing-node">
+                                        <h4>Beginner Course</h4>
+                                        <p>₹7,999</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node product-node" data-level="5" data-node="advanced" data-parent="learning-path">
+                                    <div class="node-content pricing-node">
+                                        <h4>Advanced Course</h4>
+                                        <p>₹15,999</p>
+                                    </div>
+                                </div>
+
+                                <!-- SaaS Products -->
+                                <div class="tree-node product-node" data-level="5" data-node="mf-crm" data-parent="saas-solutions">
+                                    <div class="node-content pricing-node">
+                                        <h4>MF Portfolio CRM</h4>
+                                        <p>₹50,000/month</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node product-node" data-level="5" data-node="pms-crm" data-parent="saas-solutions">
+                                    <div class="node-content pricing-node">
+                                        <h4>PMS CRM</h4>
+                                        <p>₹75,000/month</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node product-node" data-level="5" data-node="ia-crm" data-parent="saas-solutions">
+                                    <div class="node-content pricing-node">
+                                        <h4>Investment Analytics CRM</h4>
+                                        <p>₹60,000/month</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node product-node" data-level="5" data-node="ra-crm" data-parent="saas-solutions">
+                                    <div class="node-content pricing-node">
+                                        <h4>Risk Analytics CRM</h4>
+                                        <p>₹65,000/month</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node product-node" data-level="5" data-node="trading-crm" data-parent="saas-solutions">
+                                    <div class="node-content pricing-node">
+                                        <h4>Trading CRM</h4>
+                                        <p>₹80,000/month</p>
+                                    </div>
+                                </div>
+
+                                <!-- PaaS Products -->
+                                <div class="tree-node product-node" data-level="5" data-node="full-platform" data-parent="paas-platform">
+                                    <div class="node-content pricing-node">
+                                        <h4>Full Platform Access</h4>
+                                        <p>₹200,000/month</p>
+                                    </div>
+                                </div>
+                                <div class="tree-node product-node" data-level="5" data-node="custom-integration" data-parent="paas-platform">
+                                    <div class="node-content pricing-node">
+                                        <h4>Custom Integration</h4>
+                                        <p>₹500,000 setup</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Customer Modal -->
+    <div id="customerModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add Customer</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="customerForm">
+                    <div class="form-group">
+                        <label class="form-label">Name</label>
+                        <input type="text" id="customerName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone</label>
+                        <input type="text" id="customerPhone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="customerEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Type</label>
+                        <select id="customerType" class="form-control" required>
+                            <option value="">Select Type</option>
+                            <option value="Retail">Retail</option>
+                            <option value="Business">Business</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <select id="customerCategory" class="form-control" required>
+                            <option value="">Select Category</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Segment</label>
+                        <select id="customerSegment" class="form-control" required>
+                            <option value="">Select Segment</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" id="customerLocation" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">LTV</label>
+                        <input type="number" id="customerLTV" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select id="customerStatus" class="form-control" required>
+                            <option value="Trial">Trial</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--outline" id="cancelModal">Cancel</button>
+                <button class="btn btn--primary" id="saveCustomer">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
